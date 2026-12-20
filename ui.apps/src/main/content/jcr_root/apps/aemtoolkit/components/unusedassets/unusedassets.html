@@ -1,0 +1,90 @@
+<div class="tk tk-unusedassets" data-tk-tool="unusedassets" data-endpoint="${resource.path @ context='attribute'}">
+
+    <div class="tk-tabs" role="tablist">
+        <button type="button" class="tk-tab" role="tab" data-tab="find">Find &amp; archive</button>
+        <button type="button" class="tk-tab" role="tab" data-tab="archive">Archive</button>
+        <button type="button" class="tk-tab" role="tab" data-tab="schedules">Schedules</button>
+    </div>
+
+    <!-- FIND & ARCHIVE -->
+    <div data-panel="find">
+        <p>
+            Finds assets that no page, experience fragment or other content under <code>/content</code> references,
+            so you can move them to an archive folder. Archiving is a <b>move</b>: the original location is
+            recorded on the asset and you can restore it from the <b>Archive</b> tab.
+        </p>
+        <div class="tk-notice tk-notice--warn">
+            "Unused" means no reference was found in <code>/content</code>. References from elsewhere
+            (e.g. <code>/conf</code>, other systems linking to the asset URL, Dynamic Media or Assets Share links) are not
+            visible, so review the list before archiving. Published assets are unpublished first.
+        </div>
+
+        <div class="tk-row">
+            <div class="tk-field tk-pathfield">
+                <span>Folder to scan</span>
+                <sly data-sly-resource="${'pathfield'}"/>
+            </div>
+            <label class="tk-field">
+                <span>Only assets older than (days)</span>
+                <input class="tk-input" type="number" min="0" value="30" style="width:9rem" data-role="age"/>
+            </label>
+            <button type="button" class="tk-btn tk-btn--primary" data-role="scan">Scan</button>
+            <button type="button" class="tk-btn" data-role="stop" hidden>Stop</button>
+        </div>
+
+        <div class="tk-muted" data-role="scanstatus"></div>
+        <div class="tk-notice tk-notice--error" data-role="error" hidden></div>
+
+        <div data-role="found" hidden>
+            <div class="tk-actions">
+                <button type="button" class="tk-btn tk-btn--primary" data-role="archivebtn" disabled>Archive selected</button>
+                <span class="tk-muted" data-role="selcount"></span>
+            </div>
+            <div class="tk-tablewrap">
+                <table class="tk-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" data-role="selectall" aria-label="Select all"/></th>
+                            <th>Title</th><th>Path</th><th class="tk-num">Size</th><th>Created</th><th>Modified</th><th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-role="foundrows"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ARCHIVE -->
+    <div data-panel="archive" hidden>
+        <p>Assets currently in <code data-role="archivepath"></code>. Restoring moves an asset back to its recorded original location.</p>
+        <div class="tk-actions">
+            <button type="button" class="tk-btn" data-role="reloadarchive">Reload</button>
+            <button type="button" class="tk-btn tk-btn--primary" data-role="restorebtn" disabled>Restore selected</button>
+        </div>
+        <div class="tk-notice tk-notice--error" data-role="archiveerror" hidden></div>
+        <div class="tk-tablewrap">
+            <table class="tk-table">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" data-role="selectallarchived" aria-label="Select all"/></th>
+                        <th>Archived path</th><th>Original path</th><th>Archived by</th><th>Archived on</th>
+                    </tr>
+                </thead>
+                <tbody data-role="archiverows"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SCHEDULES -->
+    <div data-panel="schedules" hidden>
+        <h2>Automate archiving</h2>
+        <div class="tk-notice tk-notice--warn">
+            Scheduled runs archive unused assets <b>without a review step</b>. They only touch assets older than the
+            configured minimum age, and archive at most a fixed number per run. Every run writes a CSV log you can
+            download below. Only administrators can create or delete schedules.
+        </div>
+        <div data-role="scheduleform"></div>
+        <h2>Existing schedules</h2>
+        <div data-role="schedulelist"></div>
+    </div>
+</div>

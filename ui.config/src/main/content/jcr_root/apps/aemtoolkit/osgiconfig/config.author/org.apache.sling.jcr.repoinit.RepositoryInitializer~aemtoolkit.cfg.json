@@ -1,0 +1,12 @@
+{
+  "scripts": [
+    "create service user toolkit-service with path system/aemtoolkit",
+    "create path (sling:Folder) /var/toolkit",
+    "create path (sling:Folder) /var/toolkit/schedules",
+    "create path (sling:Folder) /var/toolkit/reports",
+    "create path (sling:Folder) /var/toolkit/errorscoutai",
+    "create path (sling:Folder) /var/toolkit/errorscoutai/jobs",
+    "create path (sling:OrderedFolder) /content/dam/archive",
+    "set ACL for toolkit-service\n  allow jcr:read on /content\n  allow jcr:read,jcr:write,jcr:nodeTypeManagement,jcr:versionManagement,crx:replicate on /content/dam\n  allow jcr:read,jcr:addChildNodes,jcr:modifyProperties,jcr:nodeTypeManagement on /var/dam/reports\n  allow jcr:all on /var/toolkit\nend"
+  ]
+}

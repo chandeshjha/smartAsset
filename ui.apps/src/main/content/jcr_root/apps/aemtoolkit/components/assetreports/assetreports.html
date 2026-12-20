@@ -1,0 +1,129 @@
+<div class="tk tk-assetreports" data-tk-tool="assetreports" data-endpoint="${resource.path @ context='attribute'}">
+
+    <div class="tk-tabs" role="tablist">
+        <button type="button" class="tk-tab" role="tab" data-tab="report">Report</button>
+        <button type="button" class="tk-tab" role="tab" data-tab="aemreports">AEM Reports</button>
+        <button type="button" class="tk-tab" role="tab" data-tab="schedules">Schedules</button>
+    </div>
+
+    <div data-panel="report">
+        <div class="tk-card">
+            <h3>Scope</h3>
+            <div class="tk-row">
+                <div class="tk-field tk-pathfield">
+                    <span>Folder</span>
+                    <sly data-sly-resource="${'pathfield'}"/>
+                </div>
+                <label class="tk-field"><span>Keyword (full text)</span>
+                    <input class="tk-input" type="text" data-role="keyword" placeholder="optional"/></label>
+                <label class="tk-field"><span>Asset type</span>
+                    <select class="tk-select" data-role="mime">
+                        <option value="">All</option>
+                        <option value="image/">Images</option>
+                        <option value="video/">Videos</option>
+                        <option value="audio/">Audio</option>
+                        <option value="application/">Documents &amp; applications</option>
+                        <option value="text/">Text</option>
+                    </select></label>
+                <label class="tk-check"><input type="checkbox" data-role="cf"/> Include content fragments</label>
+            </div>
+
+            <h3>Date</h3>
+            <div class="tk-row">
+                <label class="tk-field"><span>Filter by</span>
+                    <select class="tk-select" data-role="datebasis">
+                        <option value="">No date filter</option>
+                        <option value="created">Created</option>
+                        <option value="modified">Last modified</option>
+                        <option value="published">Last published</option>
+                        <option value="expires">Expires</option>
+                    </select></label>
+                <label class="tk-field"><span>From</span><input class="tk-input" type="date" data-role="datefrom"/></label>
+                <label class="tk-field"><span>To</span><input class="tk-input" type="date" data-role="dateto"/></label>
+            </div>
+
+            <h3>Custom metadata filters</h3>
+            <p class="tk-muted">
+                Assets must match <b>all</b> filters. Use a metadata property name such as <code>dc:title</code> or
+                <code>brand</code> (looked up under <code>jcr:content/metadata</code>), or a path relative to the asset.
+                "Contains" and "starts with" use <code>%</code> as a wildcard. Searching a custom property on a large DAM
+                is only fast if the property is covered by an Oak index.
+            </p>
+            <div data-role="filters"></div>
+            <datalist id="tk-metadata-fields" data-role="fieldlist"></datalist>
+            <div class="tk-actions">
+                <button type="button" class="tk-btn tk-btn--small" data-role="addfilter">Add filter</button>
+                <button type="button" class="tk-btn tk-btn--small" data-role="loadfields">Suggest property names from this folder</button>
+                <span class="tk-muted" data-role="fieldsinfo"></span>
+            </div>
+
+            <h3>Columns</h3>
+            <div class="tk-cols" data-role="columns"></div>
+            <label class="tk-field"><span>Custom metadata columns (comma-separated)</span>
+                <input class="tk-input tk-input--wide" type="text" data-role="metacols"
+                       placeholder="e.g. brand, dc:creator, region"/></label>
+
+            <div class="tk-actions">
+                <button type="button" class="tk-btn tk-btn--primary" data-role="run">Run report</button>
+                <button type="button" class="tk-btn" data-role="export">Download CSV</button>
+                <button type="button" class="tk-btn" data-role="toggleschedule">Schedule this report…</button>
+            </div>
+        </div>
+
+        <div class="tk-card" data-role="schedbox" hidden>
+            <h3>Schedule this report</h3>
+            <p class="tk-muted">Runs with the settings above as a background job and keeps the latest CSV files.
+                Administrators only.</p>
+            <div data-role="schedform"></div>
+        </div>
+
+        <div class="tk-notice tk-notice--error" data-role="error" hidden></div>
+        <div class="tk-muted" data-role="resultinfo"></div>
+        <div class="tk-tablewrap" data-role="resultwrap" hidden>
+            <table class="tk-table">
+                <thead data-role="head"></thead>
+                <tbody data-role="rows"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div data-panel="aemreports" hidden>
+        <div class="tk-card">
+            <h3>Saved AEM reports</h3>
+            <p class="tk-muted">
+                Create a report in <a href="/mnt/overlay/dam/gui/content/reports/reportlist.html" target="_blank" rel="noopener noreferrer">AEM Assets Reports</a>,
+                then refresh this list to run it or create a recurring schedule. Smart Report uses the saved report ID and its native AEM settings.
+            </p>
+            <div class="tk-row">
+                <label class="tk-field"><span>Saved report</span>
+                    <select class="tk-select" data-role="aemreport"></select>
+                </label>
+                <button type="button" class="tk-btn tk-btn--small" data-role="refreshaemreports">Refresh report IDs</button>
+            </div>
+            <div class="tk-muted" data-role="aemreportinfo"></div>
+            <div class="tk-actions">
+                <button type="button" class="tk-btn tk-btn--primary" data-role="runaemreport">Run now</button>
+                <button type="button" class="tk-btn" data-role="toggleaemschedule">Schedule selected report…</button>
+            </div>
+        </div>
+
+        <div class="tk-card" data-role="aemschedbox" hidden>
+            <h3>Schedule this AEM report</h3>
+            <p class="tk-muted">Each scheduled run creates a native AEM report job. Administrators only.</p>
+            <label class="tk-field"><span>Name</span>
+                <input class="tk-input" type="text" data-role="aemtitle" value="AEM report schedule" maxlength="100"/>
+            </label>
+            <div data-role="aemschedfields"></div>
+            <div class="tk-actions">
+                <button type="button" class="tk-btn tk-btn--primary" data-role="createaemschedule">Create schedule</button>
+            </div>
+        </div>
+
+        <div class="tk-notice tk-notice--error" data-role="aemreporterror" hidden></div>
+    </div>
+
+    <div data-panel="schedules" hidden>
+        <h2>Scheduled reports</h2>
+        <div data-role="schedulelist"></div>
+    </div>
+</div>
