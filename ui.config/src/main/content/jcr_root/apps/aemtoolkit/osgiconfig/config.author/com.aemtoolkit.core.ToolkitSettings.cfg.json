@@ -1,0 +1,16 @@
+{
+  "admin.groups": ["administrators"],
+  "archive.path": "/content/dam/archive",
+  "scan.batch.size": 25,
+  "scheduled.min.age.days": 7,
+  "scheduled.max.assets": 500,
+  "scheduled.max.scanned": 20000,
+  "log.max.size.mb": 50,
+  "log.max.errors": 1000,
+  "report.max.rows": 20000,
+  "report.preview.rows": 100,
+  "report.retention": 10,
+  "openai.enabled": false,
+  "openai.model": "gpt-4o-mini",
+  "openai.max.tokens": 1500
+}

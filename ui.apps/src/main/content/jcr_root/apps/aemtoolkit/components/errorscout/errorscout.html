@@ -1,0 +1,77 @@
+<div class="tk tk-errorscout" data-tk-tool="errorscout" data-endpoint="${resource.path @ context='attribute'}">
+    <p>
+        Upload an AEM log (<code>error.log</code>, rotated logs such as <code>error.log.2026-11-22</code>, or any
+        <code>.log</code>/<code>.txt</code>). Errors are grouped, ranked by severity and frequency, and each gets
+        recommendations. The file is analysed in memory and is not stored.
+    </p>
+
+    <div class="tk-notice tk-notice--warn" data-role="denied" hidden>
+        Error Scout is restricted to administrators because logs routinely contain user data and internals.
+    </div>
+
+    <div data-role="uploader">
+        <div class="tk-dropzone" data-role="dropzone" tabindex="0" role="button" aria-label="Choose a log file">
+            <strong>Drop a log file here</strong> or click to browse
+            <div class="tk-muted" data-role="limits"></div>
+            <input type="file" data-role="file" hidden/>
+        </div>
+
+        <div class="tk-card" data-role="selected" hidden>
+            <span data-role="filename"></span> <span class="tk-muted" data-role="filesize"></span>
+            <button type="button" class="tk-btn tk-btn--small" data-role="remove">Remove</button>
+        </div>
+
+        <label class="tk-check" data-role="aiwrap" hidden>
+            <input type="checkbox" data-role="useai"/>
+            <span>Add AI recommendations for the top errors
+                <span class="tk-muted">(sends redacted excerpts to OpenAI)</span></span>
+        </label>
+
+        <div class="tk-actions">
+            <button type="button" class="tk-btn tk-btn--primary" data-role="analyze" disabled>Analyze</button>
+        </div>
+
+        <div data-role="progress" hidden>
+            <div class="tk-progress"><div data-role="bar"></div></div>
+            <div class="tk-muted" data-role="progresstext"></div>
+        </div>
+    </div>
+
+    <div class="tk-notice tk-notice--error" data-role="error" hidden></div>
+
+    <section data-role="results" hidden>
+        <h2 data-role="resulttitle">Results</h2>
+        <div class="tk-stats" data-role="stats"></div>
+        <div class="tk-notice" data-role="summary"></div>
+        <div class="tk-notice tk-notice--warn" data-role="truncated" hidden>
+            The log has more unique errors than the configured limit; the rarest new errors were not listed.
+        </div>
+
+        <div class="tk-row">
+            <label class="tk-field"><span>Search</span><input class="tk-input" type="search" data-role="search" placeholder="Filter by message"/></label>
+            <label class="tk-field"><span>Priority</span>
+                <select class="tk-select" data-role="priority">
+                    <option value="">All</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option>
+                </select>
+            </label>
+            <button type="button" class="tk-btn" data-role="exportcsv">Export CSV</button>
+            <button type="button" class="tk-btn" data-role="again">Analyze another file</button>
+        </div>
+
+        <div class="tk-tablewrap">
+            <table class="tk-table">
+                <thead>
+                    <tr>
+                        <th data-sort="priority">Priority</th>
+                        <th data-sort="frequency">Count</th>
+                        <th data-sort="errorCategory">Category</th>
+                        <th data-sort="errorMessage">Message</th>
+                        <th data-sort="timestamp">Last seen</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody data-role="rows"></tbody>
+            </table>
+        </div>
+    </section>
+</div>

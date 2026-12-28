@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="AEM Toolkit"
+    jcr:description="Log analysis, unused asset clean-up and asset reports"
+    id="aemtoolkit">
+    <errorscout
+        jcr:primaryType="nt:unstructured"
+        jcr:title="Error Scout"
+        jcr:description="Analyse AEM logs and get prioritised recommendations"
+        href="/apps/aemtoolkit/content/errorscout.html"
+        icon="bug"
+        id="aemtoolkit-errorscout"/>
+    <errorscoutai
+        jcr:primaryType="nt:unstructured"
+        jcr:title="Error Scout AI"
+        jcr:description="Generate AI recommendations for every detected log error"
+        href="/apps/aemtoolkit/content/errorscout-ai.html"
+        icon="lightbulb"
+        id="aemtoolkit-errorscoutai"/>
+    <unusedassets
+        jcr:primaryType="nt:unstructured"
+        jcr:title="Unused Asset Manager"
+        jcr:description="Find unreferenced assets, archive or restore them, and schedule it"
+        href="/apps/aemtoolkit/content/unused-assets.html"
+        icon="archive"
+        id="aemtoolkit-unusedassets"/>
+    <assetreports
+        jcr:primaryType="nt:unstructured"
+        jcr:title="Asset Reports"
+        jcr:description="Report on assets and custom metadata values, export and schedule"
+        href="/apps/aemtoolkit/content/asset-reports.html"
+        icon="graphBarVertical"
+        id="aemtoolkit-assetreports"/>
+</jcr:root>

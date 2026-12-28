@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/apps/aemtoolkit/clientlibs"/>
+    <filter root="/apps/aemtoolkit/components"/>
+    <filter root="/apps/aemtoolkit/content"/>
+    <!-- only our own group under the Tools menu; never the whole of /apps/cq -->
+    <filter root="/apps/cq/core/content/nav/tools/toolkit"/>
+</workspaceFilter>
